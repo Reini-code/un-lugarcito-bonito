@@ -114,13 +114,12 @@ modal.addEventListener('close',()=>{if(focusBefore?.isConnected)focusBefore.focu
 const secret=$('secret-rincon');
 const detailParams=new URLSearchParams(window.location.search);
 if(secret && detailParams.get('detalle')==='luz-de-diciembre'){
-  const recipient=(detailParams.get('para')||'').trim().slice(0,40);
   secret.hidden=false;
   $('secret-button').addEventListener('click',()=>{
     secret.classList.remove('revealed');
     void secret.offsetWidth;
     secret.classList.add('revealed');
-    showModal({icon:'🌷✨',eyebrow:'Una lucecita para ti',title:recipient?recipient+', gracias por hacer este lugar más bonito':'Gracias por hacer este lugar más bonito',text:'Hay quienes llegan a un lugar y, casi sin darse cuenta, dejan un poquito de luz.\n\nGracias por tomarte el tiempo de verlo, imaginar algo distinto y compartir tus ideas conmigo. Este rincón ahora tiene un pequeño pedacito de tu creatividad.\n\nOjalá cada vez que regreses encuentres algo que te abrace el corazón y te recuerde lo bonito que es ser tú.\n\nEsta flor y esta carta son especialmente para ti. ♡',action:'Guardar esta lucecita ♡'});
+    showModal({icon:'🌷✨',eyebrow:'Una lucecita para ti',title:'Gracias por hacer este lugar más bonito',text:'Hay quienes llegan a un lugar y, casi sin darse cuenta, dejan un poquito de luz.\n\nGracias por tomarte el tiempo de verlo, imaginar algo distinto y compartir tus ideas conmigo. Este rincón ahora tiene un pequeño pedacito de tu creatividad.\n\nOjalá cada vez que regreses encuentres algo que te abrace el corazón y te recuerde lo bonito que es ser tú.\n\nEsta flor y esta carta son especialmente para ti. ♡',action:'Guardar esta lucecita ♡'});
   });
 }
 function renderLetters(){

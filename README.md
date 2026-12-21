@@ -5,8 +5,8 @@ Un refugio digital en español para disfrutar de una pausa y de las cosas peque�
 ## Qué incluye
 
 - Mensaje adaptado al estado de ánimo y una frase diaria.
-- Nueve cartas, cuatro regalos digitales y ocho estrellas para explorar.
-- Jardín personal, diario de recuerdos y una pausa de respiración opcional.
+- Nueve cartas y cuatro regalos digitales en apartados desplegables, y ocho estrellas para explorar.
+- Jardín personal, diario de recuerdos desplegable y una pausa de respiración opcional.
 - Abrazo virtual, tema claro/oscuro y ambiente instrumental original sintetizado con Web Audio.
 - Diseño adaptable, navegación por teclado y preferencia de movimiento reducido.
 
