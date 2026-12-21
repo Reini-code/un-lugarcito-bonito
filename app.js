@@ -109,6 +109,20 @@ function closeModal(){if(modal.open) modal.close();}
 $('modal-ok').addEventListener('click',closeModal);$('close-modal').addEventListener('click',closeModal);
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeModal();}});
 modal.addEventListener('close',()=>{if(focusBefore?.isConnected)focusBefore.focus();});
+// Rincón adicional mostrado solamente al visitar el enlace de detalle.
+// No es un mecanismo de autenticación: el contenido es parte del sitio público.
+const secret=$('secret-rincon');
+const detailParams=new URLSearchParams(window.location.search);
+if(secret && detailParams.get('detalle')==='luz-de-diciembre'){
+  const recipient=(detailParams.get('para')||'').trim().slice(0,40);
+  secret.hidden=false;
+  $('secret-button').addEventListener('click',()=>{
+    secret.classList.remove('revealed');
+    void secret.offsetWidth;
+    secret.classList.add('revealed');
+    showModal({icon:'🌷✨',eyebrow:'Una lucecita para ti',title:recipient?recipient+', gracias por hacer este lugar más bonito':'Gracias por hacer este lugar más bonito',text:'Hay quienes llegan a un lugar y, casi sin darse cuenta, dejan un poquito de luz.\n\nGracias por tomarte el tiempo de verlo, imaginar algo distinto y compartir tus ideas conmigo. Este rincón ahora tiene un pequeño pedacito de tu creatividad.\n\nOjalá cada vez que regreses encuentres algo que te abrace el corazón y te recuerde lo bonito que es ser tú.\n\nEsta flor y esta carta son especialmente para ti. ♡',action:'Guardar esta lucecita ♡'});
+  });
+}
 function renderLetters(){
  const grid=$('letter-grid');grid.replaceChildren();
  letters.forEach((l,i)=>{
@@ -127,6 +141,19 @@ function renderGifts(){
 }
 function updateProgress(){ $('letters-progress').textContent=data.letters.length+'/'+letters.length+' abiertas';$('gifts-progress').textContent=data.gifts.length+'/'+gifts.length+' descubiertos';}
 renderLetters();renderGifts();
+// Abrir el rincón correspondiente cuando se llega desde la navegación o un enlace.
+function openActivity(id) {
+ const activity = document.getElementById(id);
+ if(activity?.matches('details.activity')) activity.open = true;
+}
+function expandHash() {
+ const id=window.location.hash.slice(1);
+ if(id) openActivity(id);
+}
+document.querySelectorAll('nav a[href^="#"]').forEach(link=>link.addEventListener('click',()=>openActivity(link.hash.slice(1))));
+window.addEventListener('hashchange',expandHash);
+expandHash();
+
 const flowerTypes=['🌷','🌻','🌼','🌸','🪻','🌺','💐'];
 const gardenMessages=['Una pequeña cosa buena acaba de florecer.','Hasta los días nublados pueden tener flores.','Cuida este jardín como cuidas tus momentos.','Cada flor cuenta una historia pequeña.','Qué bonito que hayas guardado este instante.'];
 function renderGarden(){
