@@ -66,10 +66,6 @@ async function copyText(value) {
   catch { const t = document.createElement('textarea'); t.value=value; t.style.position='fixed'; t.style.opacity='0'; document.body.append(t); t.select(); let done=false; try { done=document.execCommand('copy'); } catch {} t.remove(); toast(done?'¡Copiado!':'No se pudo copiar automáticamente.'); }
 }
 $('copy-quote').addEventListener('click',()=>copyText($('daily-quote').textContent));
-$('share').addEventListener('click', async () => {
-  if (navigator.share) { try { await navigator.share({title:'Un lugarcito bonito',text:'Te comparto un pequeño refugio para cualquier día.',url:location.href.split('#')[0]}); return; } catch (e) { if(e.name==='AbortError')return; } }
-  copyText(location.href.split('#')[0]);
-});
 const moods = {
  feliz:'Qué bonito que hoy tengas una razón para sonreír. Guárdala, aunque sea pequeñita; los días felices también merecen que nos detengamos a disfrutarlos.',
  calma:'Quédate un ratito en esa calma. No tienes que llenarla de tareas ni buscar una explicación. A veces, estar bien es suficiente.',
