@@ -183,6 +183,15 @@ function renderStars(){
 }
 function updateStars(){$('star-progress').textContent=data.stars.length+' de '+stars.length+' estrellas descubiertas';}
 renderStars();
+$('reset-progress').addEventListener('click',()=>{
+  if(!window.confirm('¿Quieres reiniciar tu progreso? Se eliminarán las marcas de cartas, regalos y estrellas descubiertas, y todas las flores plantadas en este navegador. Tu diario, tema y estado de ánimo se conservarán.')) return;
+  data.letters=[]; data.gifts=[]; data.flowers=[]; data.stars=[];
+  save();
+  renderLetters(); renderGifts(); renderGarden(); renderStars();
+  $('garden-caption').textContent='Todo comienza con una semillita.';
+  $('star-note').textContent='✦ Cualquier noche tiene su pequeña luz.';
+  if(storageOk)toast('Progreso reiniciado. ¡Puedes volver a descubrirlo todo! ♡');
+});
 const textarea=$('journal-text');
 textarea.addEventListener('input',()=>$('journal-count').textContent=textarea.value.length+'/800');
 $('journal-form').addEventListener('submit',e=>{
