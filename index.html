@@ -7,14 +7,14 @@
   <meta name="description" content="Un refugio digital para respirar, sonreír y disfrutar de los pequeños momentos.">
   <title>Un lugarcito bonito</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ctext y='32' font-size='32'%3E🌙%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Saltar al contenido</a>
   <header class="header">
     <a class="brand" href="#inicio" aria-label="Un lugarcito bonito, inicio"><span class="brand-icon">☾</span><span>un lugarcito<span class="brand-em"> bonito.</span></span></a>
-    <nav aria-label="Navegación principal"><a href="#cartas">Cartas</a><a href="#jardin">Jardín</a><a href="#estrellas">Estrellas</a><a href="#diario">Diario</a></nav>
+    <nav aria-label="Navegación principal"><a href="#cartas">Cartas</a><a href="#regalos">Regalitos</a><a href="#jardin">Jardín</a><a href="#estrellas">Estrellas</a><a href="#diario">Diario</a></nav>
     <div class="header-actions"><button id="sound-toggle" class="icon-button" aria-pressed="false" aria-label="Activar sonido ambiental" title="Sonido ambiental">♫</button><button id="theme-toggle" class="icon-button" aria-label="Cambiar a modo claro" title="Cambiar tema">☀</button></div>
   </header>
   <main id="main">
@@ -45,13 +45,24 @@
         <div class="quote-body"><div class="eyebrow" id="quote-heading">La frase de hoy · <span id="today-date"></span></div><blockquote id="daily-quote"></blockquote></div>
         <button class="ghost small" id="copy-quote">Copiar frase <span aria-hidden="true">↗</span></button>
       </section>
-      <section class="section" id="cartas">
-        <div class="section-head"><div><div class="eyebrow">Correo del refugio</div><h2>Cartas para abrir cuando…</h2><p>Hay palabras que llegan justo cuando hacen falta.</p></div><span class="progress-text" id="letters-progress"></span></div>
-        <div class="letter-grid" id="letter-grid"></div>
-      </section>
-      <section class="section">
-        <div class="section-head"><div><div class="eyebrow">Pequeños detalles</div><h2>Una sorpresa para ti</h2><p>Elige un regalito. Todos guardan algo diferente.</p></div><span class="progress-text" id="gifts-progress"></span></div>
-        <div class="gift-grid" id="gift-grid"></div>
+      <section class="section refuge-activities" aria-labelledby="activities-title">
+        <div class="section-head"><div><h2 id="activities-title">¿Qué necesitas hoy?</h2><p>Abre el rincón que te apetezca visitar.</p></div></div>
+        <details class="activity" id="cartas">
+          <summary class="activity-trigger">
+            <span class="activity-icon letters-icon" aria-hidden="true">💌</span>
+            <span class="activity-info"><span class="activity-title">¿Necesitas palabras bonitas?</span><span class="activity-description">Cartas para abrir cuando te hagan falta.</span></span>
+            <span class="activity-end"><span class="progress-text" id="letters-progress"></span><span class="activity-arrow" aria-hidden="true">⌄</span></span>
+          </summary>
+          <div class="activity-content"><div class="letter-grid" id="letter-grid"></div></div>
+        </details>
+        <details class="activity" id="regalos">
+          <summary class="activity-trigger">
+            <span class="activity-icon gifts-icon" aria-hidden="true">🎁</span>
+            <span class="activity-info"><span class="activity-title">¿Estás desanimado?</span><span class="activity-description">Aquí puedes encontrar algo motivador.</span></span>
+            <span class="activity-end"><span class="progress-text" id="gifts-progress"></span><span class="activity-arrow" aria-hidden="true">⌄</span></span>
+          </summary>
+          <div class="activity-content"><p class="activity-intro">Elige un regalito. Cada uno guarda algo diferente.</p><div class="gift-grid" id="gift-grid"></div></div>
+        </details>
       </section>
       <div class="feature-grid">
         <section class="feature garden" id="jardin">
@@ -74,14 +85,26 @@
           <div class="breath-info"><div class="eyebrow" id="breath-time">01:00</div><h3 id="breath-label">Sin prisa.</h3><p id="breath-description">No necesitas hacerlo perfectamente. Si te resulta incómodo, puedes detenerte.</p><button id="breath-button" class="primary small">Comenzar pausa</button></div>
         </div>
       </section>
-      <section class="section" id="diario">
-        <div class="section-head"><div><div class="eyebrow">Un recuerdo de hoy</div><h2>Diario de pequeñas cosas</h2><p>Guarda un momento que quisieras recordar, aunque haya sido algo sencillo.</p></div></div>
-        <div class="journal-card">
+      <section class="section journal-section">
+        <details class="activity" id="diario">
+          <summary class="activity-trigger">
+            <span class="activity-icon journal-icon" aria-hidden="true">📖</span>
+            <span class="activity-info"><span class="activity-title">¿Algo que no quieras olvidar?</span><span class="activity-description">Abre tu diario de pequeñas cosas.</span></span>
+            <span class="activity-end"><span class="activity-arrow" aria-hidden="true">⌄</span></span>
+          </summary>
+          <div class="activity-content"><div class="journal-card">
           <form id="journal-form"><label for="journal-text">¿Qué pequeño momento quieres guardar?</label><textarea id="journal-text" required maxlength="800" rows="4" placeholder="Hoy disfruté de…"></textarea><div class="journal-actions"><span id="journal-count" class="feature-caption">0/800</span><button class="primary small" type="submit">Guardar recuerdo <span>✦</span></button></div></form>
           <div class="journal-entries" id="journal-entries"></div><p class="feature-caption privacy">Tus recuerdos permanecen en este navegador. No se envían ni se sincronizan; evita escribir información que no quieras guardar en este dispositivo.</p>
-        </div>
+          </div></div>
+        </details>
       </section>
       <section class="hug-card"><div class="hug-art" aria-hidden="true">♡</div><div><h2>¿Te hace falta un abrazo?</h2><p>Hay días en los que simplemente hace falta un poquito de cariño.</p><button class="primary" id="hug-button">Recibir un abrazo</button></div></section>
+      <section class="secret-card" id="secret-rincon" hidden aria-labelledby="secret-title">
+        <span class="secret-spark" aria-hidden="true">✦</span>
+        <h2 id="secret-title">Una lucecita especial</h2>
+        <p>Hay detalles que merecen guardarse en una pequeña caja de sorpresas.</p>
+        <button class="primary" id="secret-button" type="button">Descubrir mi sorpresa ✨</button>
+      </section>
       <footer class="footer"><span class="brand-icon">☾</span><p>Hecho para los días brillantes y también los días nublados.</p><span class="footer-copy">Un lugarcito bonito.</span></footer>
     </div>
   </main>
