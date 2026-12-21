@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#151b2b">
+  <meta name="description" content="Un refugio digital para respirar, sonreír y disfrutar de los pequeños momentos.">
+  <title>Un lugarcito bonito</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ctext y='32' font-size='32'%3E🌙%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="header">
+    <a class="brand" href="#inicio" aria-label="Un lugarcito bonito, inicio"><span class="brand-icon">☾</span><span>un lugarcito<span class="brand-em"> bonito.</span></span></a>
+    <nav aria-label="Navegación principal"><a href="#cartas">Cartas</a><a href="#jardin">Jardín</a><a href="#estrellas">Estrellas</a><a href="#diario">Diario</a></nav>
+    <div class="header-actions"><button id="sound-toggle" class="icon-button" aria-pressed="false" aria-label="Activar sonido ambiental" title="Sonido ambiental">♫</button><button id="theme-toggle" class="icon-button" aria-label="Cambiar a modo claro" title="Cambiar tema">☀</button></div>
+  </header>
+  <main id="main">
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <div class="hero-kicker"><span></span> UN REFUGIO PARA CUALQUIER DÍA</div>
+        <h1>Aquí, puedes<br> <em>respirar.</em></h1>
+        <p>No importa cómo haya sido tu día. Hay un pequeño lugar en el mundo donde no tienes que demostrar nada. Hoy, ese lugar es para ti.</p>
+        <a class="primary hero-button" href="#sentir">Entrar al refugio <span aria-hidden="true">→</span></a>
+        <div class="hero-note">Sin prisa. Sin expectativas.</div>
+      </div>
+    </section>
+    <div class="wrap">
+      <section id="sentir" class="section mood-section">
+        <div class="section-head"><div><div class="eyebrow">Un momento contigo</div><h2>¿Cómo te sientes hoy?</h2><p>Elige lo que se parezca más a tu día.</p></div></div>
+        <div class="mood-grid" id="mood-grid">
+          <button class="mood" data-mood="feliz" aria-pressed="false"><span class="mood-emoji">☀️</span><span>Feliz</span></button>
+          <button class="mood" data-mood="calma" aria-pressed="false"><span class="mood-emoji">🌿</span><span>En calma</span></button>
+          <button class="mood" data-mood="triste" aria-pressed="false"><span class="mood-emoji">🌧️</span><span>Triste</span></button>
+          <button class="mood" data-mood="cansado" aria-pressed="false"><span class="mood-emoji">🌙</span><span>Sin energía</span></button>
+          <button class="mood" data-mood="nervios" aria-pressed="false"><span class="mood-emoji">🍃</span><span>Inquietud</span></button>
+          <button class="mood" data-mood="nostalgia" aria-pressed="false"><span class="mood-emoji">☁️</span><span>Nostalgia</span></button>
+        </div>
+        <div class="mood-message" aria-live="polite" id="mood-message"><span class="tiny-leaf">✦</span><p>Sea cual sea tu respuesta, no tienes que sentirte de otra manera para merecer un momento de calma.</p></div>
+      </section>
+      <section class="quote-panel" aria-labelledby="quote-heading">
+        <div class="quote-orbit" aria-hidden="true">✦<span>✧</span></div>
+        <div class="quote-body"><div class="eyebrow" id="quote-heading">La frase de hoy · <span id="today-date"></span></div><blockquote id="daily-quote"></blockquote></div>
+        <button class="ghost small" id="copy-quote">Copiar frase <span aria-hidden="true">↗</span></button>
+      </section>
+      <section class="section" id="cartas">
+        <div class="section-head"><div><div class="eyebrow">Correo del refugio</div><h2>Cartas para abrir cuando…</h2><p>Hay palabras que llegan justo cuando hacen falta.</p></div><span class="progress-text" id="letters-progress"></span></div>
+        <div class="letter-grid" id="letter-grid"></div>
+      </section>
+      <section class="section">
+        <div class="section-head"><div><div class="eyebrow">Pequeños detalles</div><h2>Una sorpresa para ti</h2><p>Elige un regalito. Todos guardan algo diferente.</p></div><span class="progress-text" id="gifts-progress"></span></div>
+        <div class="gift-grid" id="gift-grid"></div>
+      </section>
+      <div class="feature-grid">
+        <section class="feature garden" id="jardin">
+          <div class="feature-top"><div class="eyebrow">Tu rincón verde</div><h2>Jardín de momentos</h2><p>Planta una flor por algo bueno de hoy, por pequeño que sea.</p></div>
+          <div class="garden-plot" id="garden-plot" aria-label="Jardín personal"><div class="garden-horizon"></div></div>
+          <div class="garden-bottom"><span id="garden-count">0 flores plantadas</span><button class="primary small" id="plant">Plantar una flor +</button></div>
+          <p class="feature-caption" id="garden-caption" aria-live="polite">Todo comienza con una semillita.</p>
+        </section>
+        <section class="feature stars" id="estrellas">
+          <div class="feature-top"><div class="eyebrow">Una noche tranquila</div><h2>Cielo de estrellas</h2><p>Toca las estrellas y descubre lo que tienen para decirte.</p></div>
+          <div class="sky" id="sky" aria-label="Cielo interactivo"></div>
+          <div class="star-note" id="star-note" aria-live="polite">✦ Cualquier noche tiene su pequeña luz.</div>
+          <span class="feature-caption" id="star-progress"></span>
+        </section>
+      </div>
+      <section id="calma" class="section calm-section">
+        <div class="section-head"><div><div class="eyebrow">Pausa consciente</div><h2>Un instante de tranquilidad</h2><p>Si quieres, respira a tu ritmo durante un minuto.</p></div></div>
+        <div class="calm-card">
+          <div class="breath-art" aria-hidden="true"><div id="breath-circle" class="breath-circle"><span>✧</span></div></div>
+          <div class="breath-info"><div class="eyebrow" id="breath-time">01:00</div><h3 id="breath-label">Sin prisa.</h3><p id="breath-description">No necesitas hacerlo perfectamente. Si te resulta incómodo, puedes detenerte.</p><button id="breath-button" class="primary small">Comenzar pausa</button></div>
+        </div>
+      </section>
+      <section class="section" id="diario">
+        <div class="section-head"><div><div class="eyebrow">Un recuerdo de hoy</div><h2>Diario de pequeñas cosas</h2><p>Guarda un momento que quisieras recordar, aunque haya sido algo sencillo.</p></div></div>
+        <div class="journal-card">
+          <form id="journal-form"><label for="journal-text">¿Qué pequeño momento quieres guardar?</label><textarea id="journal-text" required maxlength="800" rows="4" placeholder="Hoy disfruté de…"></textarea><div class="journal-actions"><span id="journal-count" class="feature-caption">0/800</span><button class="primary small" type="submit">Guardar recuerdo <span>✦</span></button></div></form>
+          <div class="journal-entries" id="journal-entries"></div><p class="feature-caption privacy">Tus recuerdos permanecen en este navegador. No se envían ni se sincronizan; evita escribir información que no quieras guardar en este dispositivo.</p>
+        </div>
+      </section>
+      <section class="hug-card"><div class="hug-art" aria-hidden="true">♡</div><div><h2>¿Te hace falta un abrazo?</h2><p>Hay días en los que simplemente hace falta un poquito de cariño.</p><button class="primary" id="hug-button">Recibir un abrazo</button></div></section>
+      <footer class="footer"><span class="brand-icon">☾</span><p>Hecho para los días brillantes y también los días nublados.</p><button id="share" class="ghost small">Compartir este lugar <span aria-hidden="true">↗</span></button><span class="footer-copy">Un lugarcito bonito.</span></footer>
+    </div>
+  </main>
+  <dialog id="modal" class="modal" aria-labelledby="modal-title"><button class="close" id="close-modal" aria-label="Cerrar">×</button><div id="modal-icon" class="modal-icon" aria-hidden="true"></div><div class="eyebrow" id="modal-eyebrow"></div><h2 id="modal-title"></h2><div id="modal-body"></div><button id="modal-ok" class="primary">Guardar este momento ♡</button></dialog>
+  <div class="toast" role="status" id="toast"></div>
+</body>
+</html>
